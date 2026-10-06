@@ -1,0 +1,15 @@
+services:
+  storage-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: dcsm-storage-server
+    environment:
+      - PYTHONPATH=/app
+    ports:
+      - "50051:50051"
+    volumes:
+      - ./server/storage:/app/server/storage
+      - ./logs:/app/logs
+      - ./certs:/app/certs
+    restart: unless-stopped

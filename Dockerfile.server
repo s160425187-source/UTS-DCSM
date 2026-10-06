@@ -1,0 +1,20 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Salin & install dependensi
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Salin berkas proyek
+COPY proto/ proto/
+COPY server/ server/
+
+# Kompilasi Protobuf di dalam kontainer
+RUN python -m grpc_tools.protoc -Iproto --python_out=. --grpc_python_out=. proto/storage.proto
+
+# Expose port gRPC
+EXPOSE 50051
+
+# Jalankan Storage Server
+CMD ["python", "server/server.py"]

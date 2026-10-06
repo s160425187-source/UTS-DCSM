@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package storage;
+
+service StorageService {
+  rpc Authenticate (AuthRequest) returns (AuthResponse);
+  rpc UploadFile (UploadFileRequest) returns (UploadFileResponse);
+  rpc DownloadFile (DownloadFileRequest) returns (DownloadFileResponse);
+  rpc ListFiles (ListFilesRequest) returns (ListFilesResponse);
+}
+
+message AuthRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message AuthResponse {
+  string token = 1;
+  string role = 2;
+}
+
+message UploadFileRequest {
+  string filename = 1;
+  bytes content = 2;
+  string sha256_checksum = 3;
+}
+
+message UploadFileResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message DownloadFileRequest {
+  string filename = 1;
+}
+
+message DownloadFileResponse {
+  string filename = 1;
+  bytes content = 2;
+  string sha256_checksum = 3;
+}
+
+message ListFilesRequest {}
+
+message ListFilesResponse {
+  repeated string filenames = 1;
+}
