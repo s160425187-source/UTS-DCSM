@@ -1,8 +1,8 @@
 ﻿# UAS DCSM (KP R) — Secure Distributed File Storage di Kubernetes
 
 - **Mata Kuliah**: Distributed Computing Security Model (1604C49G) — Universitas Surabaya
-- **Mahasiswa**: [Nama Lengkap] (`[NRP Anda]`) — Kelas RPL / Asinkron (KP R)
-- **Video Demo (Unlisted, maks. 8 menit)**: `[Tempel URL YouTube/Drive Unlisted]`
+- **Mahasiswa**: Ilham Akbar Ar-reza (`160425187`) — Kelas RPL / Asinkron (KP R)
+- **Repository**: https://github.com/s160425187-source/UTS-DCSM
 - **Lingkungan**: Docker Desktop Kubernetes (single-node, `desktop-control-plane`), Docker `29.9.3`, `kubectl v1.36.1`, `containerd://2.3.1`
 
 ## Arsitektur Singkat
@@ -62,4 +62,3 @@ Lihat Bab C pada Laporan Akhir (`D1`/`D3`) untuk urutan pemicu -> deteksi (`HTTP
 - `scope.txt`, `cluster-status.txt`, `k8s-events.txt`, `gateway-logs.txt`
 - `incident-detect-log.txt`, `forensic-storage-before-recovery.log`, `incident-recovery-log.txt`
 - Tangkapan layar verifikasi (token disensor maks. 8 karakter pertama)
-
