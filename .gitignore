@@ -2,3 +2,12 @@ venv/
 __pycache__/
 *.pyc
 client/downloaded_*
+
+# UAS Security - Jangan commit private key & log runtime
+certs/
+logs/
+*.key
+*.crt
+*.csr
+*.srl
+*.ext

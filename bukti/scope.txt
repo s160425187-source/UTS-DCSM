@@ -1,0 +1,12 @@
+﻿PROYEK UAS - DISTRIBUTED COMPUTING SECURITY MODEL (1604C49G)
+Kelas       : RPL / Asinkron (KP R) - Individu
+Mahasiswa   : Ilham Akbar Ar-reza | NRP: 160425187
+Ruang Lingkup Pengujian (Ethical Scope):
+- Seluruh pengujian keamanan, simulasi koneksi ilegal (attacker-test), dan simulasi insiden
+  INC-DCSM-2026-001 (tampering file uji-uas.txt) HANYA dilakukan pada cluster lokal milik pribadi.
+- Cluster   : Docker Desktop Kubernetes (single-node)
+- Node      : desktop-control-plane (Internal IP: 172.18.0.2, K8s v1.36.1, WSL2 Debian 13)
+- Namespace : dcsm-uas
+- Tidak ada aktivitas pengujian terhadap jaringan kampus, publik, atau sistem pihak ketiga.
+- Tidak ada payload eksploitasi aktif, password plaintext, private key, atau token JWT utuh
+  (token hanya prefix 8 karakter pertama) pada seluruh artefak laporan dan folder bukti/.

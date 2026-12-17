@@ -1,0 +1,20 @@
+﻿FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY proto/ proto/
+COPY gateway/gateway.py ./gateway.py
+
+RUN python -m grpc_tools.protoc -Iproto --python_out=. --grpc_python_out=. proto/storage.proto \
+    && groupadd -g 10001 appgroup \
+    && useradd -u 10001 -g appgroup -m appuser \
+    && chown -R 10001:10001 /app
+
+USER 10001:10001
+
+EXPOSE 8080
+
+CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "2", "--worker-tmp-dir", "/tmp", "gateway:app"]

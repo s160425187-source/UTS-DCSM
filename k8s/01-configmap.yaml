@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dcsm-config
+  namespace: dcsm-uas
+data:
+  STORAGE_ADDRESS: "storage-service:50051"
+  CERTS_DIR: "/etc/certs"
+  STORAGE_DIR: "/data/storage"
+  LOG_FILE: "/data/logs/audit.json"
+  CHECKSUM_FILE: "/data/storage/checksums.json"

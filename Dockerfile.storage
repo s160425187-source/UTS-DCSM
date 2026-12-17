@@ -1,0 +1,21 @@
+﻿FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY proto/ proto/
+COPY storage/server.py ./server.py
+
+RUN python -m grpc_tools.protoc -Iproto --python_out=. --grpc_python_out=. proto/storage.proto \
+    && groupadd -g 10001 appgroup \
+    && useradd -u 10001 -g appgroup -m appuser \
+    && mkdir -p /data/storage /data/logs \
+    && chown -R 10001:10001 /app /data
+
+USER 10001:10001
+
+EXPOSE 50051
+
+CMD ["python", "-u", "server.py"]

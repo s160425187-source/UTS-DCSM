@@ -1,3 +1,5 @@
-grpcio
-grpcio-tools
-pyjwt
+﻿grpcio==1.68.1
+grpcio-tools==1.68.1
+PyJWT==2.10.1
+Flask==3.1.0
+gunicorn==23.0.0

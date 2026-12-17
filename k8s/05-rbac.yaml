@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: sa-storage
+  namespace: dcsm-uas
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: sa-gateway
+  namespace: dcsm-uas
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: role-dcsm-least-privilege
+  namespace: dcsm-uas
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["dcsm-config"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: rb-storage-least-privilege
+  namespace: dcsm-uas
+subjects:
+  - kind: ServiceAccount
+    name: sa-storage
+    namespace: dcsm-uas
+roleRef:
+  kind: Role
+  name: role-dcsm-least-privilege
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: rb-gateway-least-privilege
+  namespace: dcsm-uas
+subjects:
+  - kind: ServiceAccount
+    name: sa-gateway
+    namespace: dcsm-uas
+roleRef:
+  kind: Role
+  name: role-dcsm-least-privilege
+  apiGroup: rbac.authorization.k8s.io
