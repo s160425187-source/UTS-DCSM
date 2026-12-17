@@ -12,8 +12,8 @@
 
 ## Urutan Reproduksi dari Nol (`build -> deploy -> uji`)
 
-### 1. Prasyarat & Sertifikat mTLS Lokal (jangan commit ke Git!)
-Pastikan folder `certs/` berisi `ca.crt`, `ca.key`, `server.crt` (dengan SAN `DNS:storage-service`, `DNS:storage-service.dcsm-uas.svc.cluster.local`), `server.key`, `client.crt`, dan `client.key`. Dependensi Python terkunci pada `requirements.txt` di root repository.
+### 1. Prasyarat & Sertifikat mTLS Lokal
+Pastikan folder `certs/` berisi `ca.crt`, `ca.key`, `server.crt` (dengan SAN `DNS:storage-service`, `DNS:storage-service.dcsm-uas.svc.cluster.local`), `server.key`, `client.crt`, dan `client.key` (folder `certs/` dikecualikan melalui `.gitignore` dan `.dockerignore` sehingga tidak diikutsertakan pada commit terbaru maupun image Docker). Dependensi Python terkunci pada `requirements.txt` di root repository.
 
 ### 2. Build Image Berversi (`:1.0`, tanpa `:latest`)
 ```powershell
